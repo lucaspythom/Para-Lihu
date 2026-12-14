@@ -99,12 +99,6 @@
     border: 1px solid rgba(255, 158, 187, 0.3);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
     text-align: left;
-    margin-bottom: 20px;
-  }
-  .reproductor-box {
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   }
 </style>
 </head>
@@ -131,31 +125,19 @@
       Sé que todo no fue perfecto, pero sí te prometo que voy a estar. Que no me voy a ir sin importar qué suceda. Que mientras vos quieras, yo voy a estar acá, para vos.<br><br>
       Gracias por ser vos, Lihu. Por existir. Por haberte cruzado en mi camino. Te amo de verdad mucho, mucho. 💖
     </div>
-
-    <div class="reproductor-box" id="contenedor-musica"></div>
   </div>
+
+  <!-- Audio nativo invisible -->
+  <audio id="musica" src="cancion.mp3" loop preload="auto"></audio>
 
   <script>
     const fechaInicio = new Date("2026-09-15T00:00:00");
 
     function iniciar() {
-      // Reproductor oficial de Spotify de "Te Quiero Tanto" - Kevin Kaarl
-      const spHost = "https://spotify.com";
-      const spPath = "/embed/track/2M5v800A5k14yN0p9g9wR8";
-      const spParams = "?utm_source=generator&theme=0";
-      const spUrl = "https://" + spHost + spPath + spParams;
-
-      document.getElementById('contenedor-musica').innerHTML = `
-        <iframe style="border-radius:12px" 
-          src="${spUrl}" 
-          width="100%" 
-          height="80" 
-          frameBorder="0" 
-          allowfullscreen="" 
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-          loading="lazy">
-        </iframe>
-      `;
+      const audio = document.getElementById('musica');
+      // Arranca en el segundo 54 del video (estribillo)
+      audio.currentTime = 54;
+      audio.play();
 
       const inicio = document.getElementById('pantalla-inicio');
       inicio.style.opacity = '0';
