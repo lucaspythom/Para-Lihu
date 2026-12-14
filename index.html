@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Lihu ✨</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #4a1942, #231129, #120816);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  #pantalla-inicio {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #381332, #140918);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.8s ease;
+  }
+  .btn-abrir {
+    background: linear-gradient(45deg, #ff5d8f, #ff8fab, #c77dff);
+    border: none;
+    padding: 16px 34px;
+    font-size: 18px;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(255, 93, 143, 0.6);
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    animation: latido 1.5s infinite;
+  }
+  @keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .contenedor {
+    max-width: 430px;
+    padding: 30px 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+  }
+  .contenedor.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  h1 {
+    font-size: 24px;
+    color: #ff9ebb;
+    text-shadow: 0 0 15px rgba(255, 143, 171, 0.4);
+    margin-bottom: 10px;
+  }
+  .contador {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 25px 0;
+  }
+  .caja-tiempo {
+    background: rgba(255, 143, 171, 0.12);
+    padding: 12px 5px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 158, 187, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  .numero {
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    display: block;
+  }
+  .etiqueta {
+    font-size: 11px;
+    color: #ffc2d1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .carta {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    padding: 24px;
+    border-radius: 20px;
+    line-height: 1.65;
+    font-size: 15.5px;
+    color: #ffe5ec;
+    border: 1px solid rgba(255, 158, 187, 0.3);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    margin-bottom: 20px;
+  }
+  .reproductor-box {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 158, 187, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    background: #1a0b1e;
+  }
+</style>
+</head>
+<body>
+
+  <div id="pantalla-inicio">
+    <p style="color:#ffc2d1; margin-bottom:20px; font-size:16px;">Subí un poco el volumen 🎧</p>
+    <button class="btn-abrir" onclick="iniciar()">Tocar para abrir 💖</button>
+  </div>
+
+  <div class="contenedor" id="contenido">
+    <h1>Desde nuestra primera cita... ✨</h1>
+    
+    <div class="contador">
+      <div class="caja-tiempo"><span class="numero" id="dias">0</span><span class="etiqueta">Días</span></div>
+      <div class="caja-tiempo"><span class="numero" id="horas">0</span><span class="etiqueta">Horas</span></div>
+      <div class="caja-tiempo"><span class="numero" id="minutos">0</span><span class="etiqueta">Min</span></div>
+      <div class="caja-tiempo"><span class="numero" id="segundos">0</span><span class="etiqueta">Seg</span></div>
+    </div>
+
+    <div class="carta">
+      Lihu, quiero ser ese que te hace reír cuando estás mal, ese que te escucha aunque no digas nada, ese que se queda aunque todo se ponga difícil.<br><br>
+      A veces me cuesta decir todo lo que siento o expresarme, pero con vos me sale solo, me sale quererte, me sale cuidarte, me sale pensar en vos cuando hago algo o cuando, no sé, veo algo que me hace acordarme de vos.<br><br>
+      Sé que todo no fue perfecto, pero sí te prometo que voy a estar. Que no me voy a ir sin importar qué suceda. Que mientras vos quieras, yo voy a estar acá, para vos.<br><br>
+      Gracias por ser vos, Lihu. Por existir. Por haberte cruzado en mi camino. Te amo de verdad mucho, mucho. 💖
+    </div>
+
+    <div class="reproductor-box" id="contenedor-musica"></div>
+  </div>
+
+  <script>
+    const fechaInicio = new Date("2026-09-15T00:00:00");
+
+    function iniciar() {
+      const ytBase = "https://youtube.com";
+      const ytId = "q07Gd6Q-7dY";
+      const ytParams = "?autoplay=1&start=54&loop=1&playlist=q07Gd6Q-7dY";
+      const urlFinal = ytBase + ytId + ytParams;
+
+      document.getElementById('contenedor-musica').innerHTML = `
+        <iframe width="100%" height="152" 
+          src="${urlFinal}" 
+          title="Kevin Kaarl - Te quiero tanto" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      `;
+
+      const inicio = document.getElementById('pantalla-inicio');
+      inicio.style.opacity = '0';
+      setTimeout(() => {
+        inicio.style.display = 'none';
+        document.getElementById('contenido').classList.add('visible');
+      }, 800);
+    }
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diferencia = ahora - fechaInicio;
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      document.getElementById('dias').innerText = dias;
+      document.getElementById('horas').innerText = horas;
+      document.getElementById('minutos').innerText = minutos;
+      document.getElementById('segundos').innerText = segundos;
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+  </script>
+</body>
+</html>
