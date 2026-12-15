@@ -1,169 +1,191 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Lihu ✨</title>
-<style>
-  body {
-    margin: 0;
-    padding: 0;
-    background: radial-gradient(circle at top, #4a1942, #231129, #120816);
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    text-align: center;
-    overflow-x: hidden;
-  }
-  #pantalla-inicio {
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(circle at center, #381332, #140918);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
-    transition: opacity 0.8s ease;
-  }
-  .btn-abrir {
-    background: linear-gradient(45deg, #ff5d8f, #ff8fab, #c77dff);
-    border: none;
-    padding: 16px 34px;
-    font-size: 18px;
-    color: white;
-    border-radius: 50px;
-    cursor: pointer;
-    box-shadow: 0 0 28px rgba(255, 93, 143, 0.6);
-    font-weight: bold;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
-    animation: latido 1.5s infinite;
-  }
-  @keyframes latido {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-  .contenedor {
-    max-width: 430px;
-    padding: 30px 20px;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 1s ease;
-  }
-  .contenedor.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  h1 {
-    font-size: 24px;
-    color: #ff9ebb;
-    text-shadow: 0 0 15px rgba(255, 143, 171, 0.4);
-    margin-bottom: 10px;
-  }
-  .contador {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 25px 0;
-  }
-  .caja-tiempo {
-    background: rgba(255, 143, 171, 0.12);
-    padding: 12px 5px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 158, 187, 0.35);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-  .numero {
-    font-size: 22px;
-    font-weight: bold;
-    color: #fff;
-    display: block;
-  }
-  .etiqueta {
-    font-size: 11px;
-    color: #ffc2d1;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .carta {
-    background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(8px);
-    padding: 24px;
-    border-radius: 20px;
-    line-height: 1.65;
-    font-size: 15.5px;
-    color: #ffe5ec;
-    border: 1px solid rgba(255, 158, 187, 0.3);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-    text-align: left;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para vos, Lihu ❤️</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        body {
+            margin: 0;
+            padding: 15px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #c471ed 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Pantalla inicial para activar el audio */
+        #pantalla-inicio {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(196, 113, 237, 0.4);
+            z-index: 10;
+            border: 3px solid #ff69b4;
+            max-width: 90%;
+        }
+
+        #btn-abrir {
+            background: linear-gradient(45deg, #ff69b4, #ba55d3);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: transform 0.2s;
+            font-family: 'Quicksand', sans-serif;
+            margin-top: 10px;
+        }
+
+        #btn-abrir:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tarjeta con el mensaje */
+        #tarjeta-mensaje {
+            display: none;
+            max-width: 92%;
+            width: 520px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.94);
+            padding: 30px 25px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(196, 113, 237, 0.4);
+            border: 3px solid #ff69b4;
+            z-index: 10;
+            animation: aparecer 1s ease;
+        }
+
+        /* Barra de desplazamiento estética */
+        #tarjeta-mensaje::-webkit-scrollbar {
+            width: 6px;
+        }
+        #tarjeta-mensaje::-webkit-scrollbar-thumb {
+            background: #ff69b4;
+            border-radius: 10px;
+        }
+
+        .kitty-img {
+            width: 105px;
+            margin-bottom: 8px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.65rem;
+            margin-top: 5px;
+            margin-bottom: 18px;
+        }
+
+        .texto-carta p {
+            color: #5a2a82;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        /* Corazones flotando */
+        .corazon {
+            position: absolute;
+            color: #ff1493;
+            font-size: 20px;
+            animation: flotar 5s linear infinite;
+            opacity: 0.7;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
 </head>
 <body>
 
-  <div id="pantalla-inicio">
-    <p style="color:#ffc2d1; margin-bottom:20px; font-size:16px;">Subí un poco el volumen 🎧</p>
-    <button class="btn-abrir" onclick="iniciar()">Tocar para abrir 💖</button>
-  </div>
-
-  <div class="contenedor" id="contenido">
-    <h1>Desde nuestra primera cita... ✨</h1>
-    
-    <div class="contador">
-      <div class="caja-tiempo"><span class="numero" id="dias">0</span><span class="etiqueta">Días</span></div>
-      <div class="caja-tiempo"><span class="numero" id="horas">0</span><span class="etiqueta">Horas</span></div>
-      <div class="caja-tiempo"><span class="numero" id="minutos">0</span><span class="etiqueta">Min</span></div>
-      <div class="caja-tiempo"><span class="numero" id="segundos">0</span><span class="etiqueta">Seg</span></div>
+    <div id="pantalla-inicio">
+        <img src="https://tenor.com" alt="Hello Kitty" class="kitty-img">
+        <h1>Tengo algo para vos...</h1>
+        <button id="btn-abrir">Abrir mensaje 💌</button>
     </div>
 
-    <div class="carta">
-      Lihu, quiero ser ese que te hace reír cuando estás mal, ese que te escucha aunque no digas nada, ese que se queda aunque todo se ponga difícil.<br><br>
-      A veces me cuesta decir todo lo que siento o expresarme, pero con vos me sale solo, me sale quererte, me sale cuidarte, me sale pensar en vos cuando hago algo o cuando, no sé, veo algo que me hace acordarme de vos.<br><br>
-      Sé que todo no fue perfecto, pero sí te prometo que voy a estar. Que no me voy a ir sin importar qué suceda. Que mientras vos quieras, yo voy a estar acá, para vos.<br><br>
-      Gracias por ser vos, Lihu. Por existir. Por haberte cruzado en mi camino. Te amo de verdad mucho, mucho. 💖
+    <div id="tarjeta-mensaje">
+        <img src="https://tenor.com" alt="Hello Kitty Corazón" class="kitty-img">
+        <h1>Para vos, Lihu 💖</h1>
+        <div class="texto-carta">
+            <p>
+                Siento que la prueba de que Dios existe, y la más linda, sos vos. 
+                Que no solo me has enseñado a verme a través de vos, y a recuperar la autoestima que nunca tuve.
+            </p>
+            <p>
+                Y todo esto siempre estuvo delante de mí, una mujer hermosa que a través de su mirada me he visto, y me veo de una forma en la que me empiezo a dar cuenta de quién soy realmente, y eso me hace estar más seguro de mí, distinto a como pensaba yo hasta ahora. Nunca me cansaré de darle gracias a Dios por haberme puesto a una chica tan hermosa y tan increíble como vos.
+            </p>
+            <p>
+                Si un día nos casamos, Dios y la vida nos regalan un hogar lleno de risas y amor. Tendremos hijos que lleven en su mirada lo mejor de nosotros. Si se parecen a mí, tendrán rulos y serán súper graciosos, y quizás escriban cosas como estas cuando estén enamorados. Si se parecen a vos, serán rubios, con el pelo lacio, y muy decididos en lo que quieran.
+            </p>
+            <p>
+                Crecerán rodeados de amor, y aprendiendo que las palabras también abrazan, que los sentimientos más sinceros siempre encuentran la forma de quedarse para siempre en el corazón de quienes amamos, como vos Lihu, que te quedaste invadiéndome con dopamina. ✨🎀
+            </p>
+        </div>
     </div>
-  </div>
 
-  <!-- Audio nativo invisible -->
-  <audio id="musica" src="cancion.mp3" loop preload="auto"></audio>
+    <audio id="cancion" src="cancion.mp3" loop></audio>
 
-  <script>
-    const fechaInicio = new Date("2026-09-15T00:00:00");
+    <script>
+        const btnAbrir = document.getElementById('btn-abrir');
+        const pantallaInicio = document.getElementById('pantalla-inicio');
+        const tarjetaMensaje = document.getElementById('tarjeta-mensaje');
+        const cancion = document.getElementById('cancion');
 
-    function iniciar() {
-      const audio = document.getElementById('musica');
-      // Arranca en el segundo 54 del video (estribillo)
-      audio.currentTime = 54;
-      audio.play();
+        // Arranca en 0:53
+        const segundoInicio = 53;
 
-      const inicio = document.getElementById('pantalla-inicio');
-      inicio.style.opacity = '0';
-      setTimeout(() => {
-        inicio.style.display = 'none';
-        document.getElementById('contenido').classList.add('visible');
-      }, 800);
-    }
+        btnAbrir.addEventListener('click', () => {
+            pantallaInicio.style.display = 'none';
+            tarjetaMensaje.style.display = 'block';
+            
+            cancion.currentTime = segundoInicio;
+            cancion.play();
+        });
 
-    function actualizarContador() {
-      const ahora = new Date();
-      const diferencia = ahora - fechaInicio;
+        // Lluvia de corazones y moñitos
+        function crearCorazon() {
+            const elementos = ['❤️', '💖', '💜', '🎀', '💕'];
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon');
+            corazon.innerText = elementos[Math.floor(Math.random() * elementos.length)];
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            corazon.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(corazon);
 
-      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
-      const minutos = Math.floor((diferencia / 1000 / 60) % 60);
-      const segundos = Math.floor((diferencia / 1000) % 60);
+            setTimeout(() => {
+                corazon.remove();
+            }, 6000);
+        }
 
-      document.getElementById('dias').innerText = dias;
-      document.getElementById('horas').innerText = horas;
-      document.getElementById('minutos').innerText = minutos;
-      document.getElementById('segundos').innerText = segundos;
-    }
-
-    setInterval(actualizarContador, 1000);
-    actualizarContador();
-  </script>
+        setInterval(crearCorazon, 300);
+    </script>
 </body>
 </html>
