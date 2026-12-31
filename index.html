@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Lihuen ❤️</title>
+    <title>Para el amor de mi vida ❤️</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -26,7 +26,7 @@
             position: relative;
         }
 
-        /* Contenedor de elementos flotantes (corazones y Hello Kitty) */
+        /* Fondo animado de corazones y Hello Kitty */
         .floating-bg {
             position: fixed;
             top: 0;
@@ -41,7 +41,7 @@
         .floating-item {
             position: absolute;
             bottom: -60px;
-            opacity: 0.7;
+            opacity: 0.75;
             animation: floatUp linear infinite;
         }
 
@@ -51,10 +51,10 @@
                 opacity: 0;
             }
             15% {
-                opacity: 0.75;
+                opacity: 0.8;
             }
             85% {
-                opacity: 0.75;
+                opacity: 0.8;
             }
             100% {
                 transform: translateY(-110vh) rotate(20deg);
@@ -67,52 +67,37 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(10px);
-            padding: 40px 30px;
+            padding: 42px 30px;
             border-radius: 28px;
-            box-shadow: 0 15px 35px rgba(166, 110, 184, 0.25);
+            box-shadow: 0 15px 35px rgba(166, 110, 184, 0.28);
             max-width: 420px;
             width: 90%;
-            border: 2px solid rgba(255, 255, 255, 0.9);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        #welcome-screen.hidden {
-            opacity: 0;
-            transform: scale(0.95);
-            pointer-events: none;
-            display: none;
+            border: 2px solid #ffffff;
         }
 
         .kitty-icon-top {
-            width: 65px;
-            height: 55px;
-            margin: 0 auto 15px;
+            width: 70px;
+            height: 58px;
+            margin: 0 auto 16px;
             display: block;
         }
 
         #welcome-screen h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.4rem;
+            font-size: 2.5rem;
             color: #9b5de5;
-            margin-bottom: 12px;
-        }
-
-        #welcome-screen p {
-            font-size: 1.05rem;
-            color: #6b4c70;
-            margin-bottom: 28px;
-            line-height: 1.5;
-            font-weight: 500;
+            margin-bottom: 26px;
+            line-height: 1.2;
         }
 
         .btn-enter {
             background: linear-gradient(135deg, #ff7eb3 0%, #9b5de5 100%);
             color: white;
             border: none;
-            padding: 14px 38px;
-            font-size: 1.1rem;
+            padding: 14px 42px;
+            font-size: 1.15rem;
             font-weight: 700;
             font-family: 'Quicksand', sans-serif;
             border-radius: 50px;
@@ -135,34 +120,35 @@
             position: relative;
             z-index: 2;
             display: none;
-            opacity: 0;
             width: 92%;
             max-width: 620px;
             margin: 40px auto;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             padding: 35px 28px;
             border-radius: 30px;
-            box-shadow: 0 18px 40px rgba(155, 93, 229, 0.25);
+            box-shadow: 0 18px 40px rgba(155, 93, 229, 0.28);
             border: 2px solid #ffffff;
-            transition: opacity 0.8s ease;
         }
 
         #letter-screen.visible {
             display: block;
-            opacity: 1;
-            animation: fadeInCard 0.8s ease forwards;
+            animation: fadeInCard 0.7s ease forwards;
         }
 
         @keyframes fadeInCard {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(18px);
             }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .header-center {
+            text-align: center;
         }
 
         .date-badge {
@@ -178,10 +164,6 @@
             margin-bottom: 22px;
             border: 1px solid rgba(155, 93, 229, 0.25);
             box-shadow: 0 4px 10px rgba(155, 93, 229, 0.1);
-        }
-
-        .header-center {
-            text-align: center;
         }
 
         .message-content {
@@ -210,8 +192,8 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            margin-top: 25px;
-            opacity: 0.85;
+            margin-top: 22px;
+            font-size: 1.2rem;
         }
 
         @media (max-width: 480px) {
@@ -228,40 +210,30 @@
 </head>
 <body>
 
-    <!-- Fondo animado con corazones y Hello Kitty -->
     <div class="floating-bg" id="floating-bg"></div>
 
     <!-- Pantalla 1: Bienvenida -->
     <div id="welcome-screen">
-        <!-- Icono Hello Kitty arriba -->
         <svg class="kitty-icon-top" viewBox="0 0 120 100" xmlns="http://w3.org">
-            <!-- Orejas -->
             <path d="M22 38 L16 12 L42 24 Z" fill="#ffffff" stroke="#4a354f" stroke-width="3.5" stroke-linejoin="round"/>
             <path d="M98 38 L104 12 L78 24 Z" fill="#ffffff" stroke="#4a354f" stroke-width="3.5" stroke-linejoin="round"/>
-            <!-- Cabeza -->
             <ellipse cx="60" cy="58" rx="44" ry="34" fill="#ffffff" stroke="#4a354f" stroke-width="3.5"/>
-            <!-- Ojos -->
             <ellipse cx="41" cy="60" rx="3.5" ry="5" fill="#4a354f"/>
             <ellipse cx="79" cy="60" rx="3.5" ry="5" fill="#4a354f"/>
-            <!-- Nariz -->
             <ellipse cx="60" cy="67" rx="4.5" ry="3" fill="#ffd166" stroke="#4a354f" stroke-width="2"/>
-            <!-- Bigotes izquierda -->
             <line x1="10" y1="53" x2="25" y2="56" stroke="#4a354f" stroke-width="3" stroke-linecap="round"/>
             <line x1="8" y1="63" x2="24" y2="63" stroke="#4a354f" stroke-width="3" stroke-linecap="round"/>
             <line x1="12" y1="73" x2="26" y2="70" stroke="#4a354f" stroke-width="3" stroke-linecap="round"/>
-            <!-- Bigotes derecha -->
             <line x1="110" y1="53" x2="95" y2="56" stroke="#4a354f" stroke-width="3" stroke-linecap="round"/>
             <line x1="112" y1="63" x2="96" y2="63" stroke="#4a354f" stroke-width="3" stroke-linecap="round"/>
             <line x1="108" y1="73" x2="94" y2="70" stroke="#4a354f" stroke-width="3" stroke-linecap="round"/>
-            <!-- Moño rosa/morado -->
             <path d="M76 22 C68 14, 64 26, 75 30 C66 36, 74 44, 82 35 Z" fill="#ff7eb3" stroke="#4a354f" stroke-width="2.5"/>
             <path d="M92 32 C102 26, 102 38, 90 38 C98 46, 88 50, 84 40 Z" fill="#ff7eb3" stroke="#4a354f" stroke-width="2.5"/>
             <circle cx="83" cy="33" r="5.5" fill="#ff7eb3" stroke="#4a354f" stroke-width="2.5"/>
         </svg>
 
-        <h1>Para vos, Lihuen</h1>
-        <p>Antes de que se termine el año, quería dejarte unas palabras que me nacieron del corazón...</p>
-        <button class="btn-enter" onclick="openLetter()">Entrar ✨</button>
+        <h1>Para el amor de mi vida</h1>
+        <button type="button" class="btn-enter" id="enter-btn">Entrar ✨</button>
     </div>
 
     <!-- Pantalla 2: Carta y Fecha -->
@@ -278,4 +250,8 @@
             <p>Lihuen, te quería hacer esto porque antes que se acabe el año creo que necesitaba escribirte esto. No sé en qué momento empezaste a ser diferente entre tanta gente. No fue de un día para el otro, fue de a poco. Empecé a fijarme en tus pequeños detalles, en tu manera de ser, en cómo me hacés sentir incluso cuando no estás.</p>
 
             <p>Con vos quiero hablar horas de cualquier cosa, de cosas importantes y de cosas insignificantes también, solo por escucharte y por estar con vos. Conocerte fue una de mis casualidades favoritas, y para mí fue una bendición. Yo siento que si Dios te puso en mi camino fue por algo. Por eso le pido que nos permita compartir muchos años, que nos dé salud, paciencia para entendernos, amor para seguir eligiéndonos todos los días y sabiduría para cuidar esto que estamos construyendo.</p>
+
+            <p>Sé que soy una persona complicada, que sobrepienso mucho y que tengo cosas que mejorar, y te pido perdón por eso. Pero también quiero que sepas que no me importa si peleamos hoy, mañana o pasado, yo siempre voy a tratar de arreglar las cosas con vos. No te voy a dejar por una o dos peleas, ni porque un momento se ponga difícil. Y corregime, posta, corregime cuando me equivoque, cuando sientas que no te estoy amando como vos necesitás, o si hay algo mío que te molesta decímelo. Yo quiero que esto funcione, quiero que seamos felices y estoy dispuesto a mejorar por nosotros.</p>
+
+            <p>Tu presencia me calma de una manera que no sé, es hermosa. Cuando no estás y te extraño, ahí me doy cuenta de cuánto te amo y de cuánto te necesitaba en mi vida. Sé que a veces ocultás lo que sentís, pero yo quiero cuidar también esa parte tuya, quiero que conmigo te sientas segura. Sos mucho más de lo que había soñado y quiero seguir a tu lado.</p>
 
